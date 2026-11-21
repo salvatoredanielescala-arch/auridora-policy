@@ -2,8 +2,8 @@
 <html lang="it">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prova Auridora con tre turni | Stair Studio</title>
-<meta name="description" content="Lavori a turni e usi iPhone? Prova Auridora con tre giornate inventate e racconta in privato dove ti sei fermato.">
+<title>Confronta due presentazioni di Auridora | Stair Studio</title>
+<meta name="description" content="Confronta due presentazioni di Auridora. Puoi rispondere anche solo sulle immagini o provare l’app sul tuo iPhone.">
 <style>
 :root{color-scheme:light;--ink:#17283f;--muted:#415571;--paper:#f4f6fb;--blue:#263f80;--line:#c9d2e3}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.58 system-ui,-apple-system,sans-serif}
@@ -12,48 +12,60 @@ p{margin:.65em 0}header small{font-weight:700;color:var(--blue)}section{margin-t
 .primary,button{display:inline-block;background:var(--blue);color:white;border:0;border-radius:10px;font:inherit;font-weight:650;padding:12px 18px;text-decoration:none;cursor:pointer}
 a:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c17414;outline-offset:3px}
 .sub{font-size:.92rem;color:var(--muted)}form{padding:18px;background:white;border:1px solid var(--line);border-radius:14px}label{display:block;font-weight:650;margin:.7rem 0 .38rem}select,textarea{width:100%;font:inherit;padding:.6rem;border:1px solid #8595af;border-radius:7px;background:white;color:var(--ink)}textarea{min-height:84px;resize:vertical}.consent{font-weight:450;margin:1rem 0}.consent input{width:1.15rem;height:1.15rem;vertical-align:middle}button.secondary{color:var(--blue);background:#e8edf8;margin-top:.5rem}footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem}#reply{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f4fa;padding:12px}#delivery{margin-top:1rem}
-</style></head>
+</style><link rel="stylesheet" href="confronto.css"><script defer src="confronto.js"></script></head>
 <body><main><header><small>Stair Studio · Auridora</small>
-<h1>Come prepari la sveglia quando cambia il turno?</h1>
-<p>Sono Daniele, lo sviluppatore di Auridora. Cerco cinque persone maggiorenni che lavorano a turni e usano un iPhone con iOS 17 o successivo. Mi interessa capire dove l’app ti fa risparmiare lavoro e dove ti rallenta.</p>
-<p class="sub">Circa 10 minuti, quando vuoi. Usi tre giorni inventati. Puoi mandare il tuo riscontro anche se ti fermi al primo passaggio.</p></header>
-<section><h2>Provala sul tuo iPhone</h2>
-<p>Apri la scheda italiana di Auridora. Prima di scaricarla, guarda le prime tre immagini e chiediti che cosa ti aspetti che faccia l’app.</p>
+<h1>Cosa ti raccontano queste immagini?</h1>
+<p>Sono Daniele, lo sviluppatore. Cerco cinque persone maggiorenni che lavorano a turni e usano un iPhone con iOS 17 o successivo. Mi interessa capire cosa si capisce dalle immagini e come va il primo utilizzo.</p>
+<p class="sub">Per guardare e confrontare le immagini bastano 2–3 minuti, anche senza scaricare l’app. Se vuoi provarla su iPhone, considera altri 10 minuti circa. Tutte le risposte sono facoltative.</p></header>
+
+<section class="comparison" id="comparison" aria-labelledby="compare-heading">
+<h2 id="compare-heading">Guarda le presentazioni</h2>
+<p>Guarda le tre immagini nell’ordine in cui compaiono. Tocca quella che vuoi ingrandire.</p>
+<div class="phase"><h3>Prima presentazione</h3>
+<div id="gallery-first" class="gallery" aria-label="Tre immagini della prima presentazione"></div>
+<label for="expect-first">Dopo queste immagini, cosa pensi che faccia l’app?</label>
+<textarea id="expect-first" maxlength="240" placeholder="Scrivi un esempio con parole tue, se vuoi."></textarea>
+<div class="actions"><button type="button" id="see-second" aria-controls="second" aria-expanded="false">Guarda la seconda presentazione</button>
+<a class="feedback-link" href="#feedback-heading">Mi fermo qui e lascio un feedback</a></div></div>
+<div class="phase" id="second" hidden><h3 id="second-heading" tabindex="-1">Seconda presentazione</h3>
+<div id="gallery-second" class="gallery" aria-label="Tre immagini della seconda presentazione"></div>
+<label for="expect-second">Dopo queste altre immagini, cosa pensi che faccia l’app?</label>
+<textarea id="expect-second" maxlength="240" placeholder="Scrivi un esempio con parole tue, se vuoi."></textarea>
+<label for="preference">Quale presentazione ti ha fatto capire meglio a cosa serve?</label>
+<select id="preference"><option value="">Risposta facoltativa</option><option>La prima</option><option>La seconda</option><option>Entrambe allo stesso modo</option><option>Nessuna delle due</option><option>Preferisco non rispondere</option></select>
+<div class="actions"><a class="feedback-link" href="#feedback-heading">Lascia un feedback sulle immagini</a>
+<button id="continue-app" type="button">Prosegui con la prova su iPhone</button></div></div></section>
+
+<dialog id="viewer" aria-labelledby="image-position">
+<div class="viewer-bar"><strong id="image-position" aria-live="polite"></strong><button type="button" id="close-viewer" autofocus>Chiudi</button></div>
+<div id="viewer-content"><a id="full-link" target="_blank" rel="noopener" aria-label="Apri l’immagine a piena risoluzione in una nuova scheda"><img id="full-image" alt=""></a></div>
+<div class="viewer-bar"><button type="button" id="previous-image">Precedente</button><button type="button" id="next-image">Successiva</button></div>
+<p class="viewer-note">Scorri per leggere l’immagine. Toccala per ingrandirla in una nuova scheda.</p>
+</dialog>
+
+<section><details id="app-task"><summary class="details-title" id="app-heading" tabindex="0">La prova facoltativa su iPhone</summary>
+<p>Apri la scheda italiana di Auridora per provare l’app con tre giornate inventate.</p>
+
 <p><a class="primary" href="https://apps.apple.com/it/app/auridora-sveglia-e-turni/id6809545666?ppid=a79f4f9d-c859-4751-94a2-c8f51676d853&amp;pt=129421718&amp;ct=it-x-test-turni-nov26&amp;mt=8" target="_blank" rel="noopener">Apri Auridora sull’App Store</a></p>
 <p class="sub">Provi la versione pubblica. Sveglia standard, suoneria e meteo sono gratuiti. Per configurare i turni puoi scegliere sette giorni a 0 € con conferma Apple. Lo sblocco italiano da 3,99 € è separato e facoltativo. Nessun addebito automatico. Per partecipare puoi fermarti prima di confermare la prova.</p>
 <ol><li>Scegli tre giorni futuri liberi nel tuo programma. Il primo è di <strong>mattina</strong>, il secondo di <strong>pomeriggio</strong> e il terzo di <strong>riposo</strong>. Prova a preparare le sveglie che useresti.</li>
 <li>Hai appena saputo che il secondo giorno sarà di mattina. Cambia quel giorno e controlla che cosa è successo agli altri due.</li>
 <li>Guarda la prossima sveglia. Per quale giorno e orario risulta programmata? Che cosa nell’app ti dà la certezza?</li></ol>
-<p class="sub">Usa il metodo manuale o un tuo esempio fittizio. Mantieni i tuoi allarmi abituali e al termine rimuovi solo quelli creati per il test.</p></section>
-<section><h2>Com’è andata?</h2><p>Le risposte rimangono in questa pagina finché scegli di inviarle via email. Riceverò l’indirizzo del mittente. Evita nomi di colleghi, foto e dati di lavoro.</p>
-<form id="survey"><label for="stage">Dove sei arrivato?</label>
-<select id="stage" required><option value="">Scegli una risposta</option><option>Ho guardato solo la scheda Store</option><option>Mi sono fermato alla configurazione o alla prova</option><option>Ho preparato i tre giorni</option><option>Ho anche modificato il secondo giorno</option><option>Ho ricontrollato giorno e orario della prossima sveglia</option></select>
-<label for="help">Come hai completato il percorso?</label><select id="help" required><option value="">Scegli una risposta</option><option>In autonomia</option><option>Con aiuto</option><option>Mi sono fermato</option><option>Preferisco non rispondere</option></select>
-<label for="words">Cosa ti aspettavi? Dove hai avuto un dubbio?</label><textarea id="words" maxlength="400" placeholder="Anche una sola frase, facoltativa"></textarea>
-<label for="next">Al prossimo cambio turno, cosa useresti e perché?</label><textarea id="next" maxlength="350" placeholder="Facoltativo"></textarea>
+<p class="sub">Usa il metodo manuale o un tuo esempio fittizio. Mantieni i tuoi allarmi abituali e al termine rimuovi solo quelli creati per il test.</p></details></section>
+<section><h2 id="feedback-heading" tabindex="-1">Com’è andata?</h2><p>Le risposte restano in questa pagina. Puoi controllarle nel riepilogo e scegliere se inviarle via email. Riceverò l’indirizzo del mittente. Evita nomi di colleghi, foto e dati di lavoro.</p>
+<form id="survey" autocomplete="off">
+<label for="audience">Lavori a turni e usi un iPhone?</label>
+<select id="audience"><option value="">Risposta facoltativa</option><option>Sì, lavoro a turni e uso un iPhone</option><option>No</option><option>Preferisco non rispondere</option></select>
+<label for="stage">Dove sei arrivato?</label>
+<select id="stage"><option value="">Risposta facoltativa</option><option>Ho guardato solo le immagini in questa pagina</option><option>Ho guardato solo la scheda Store</option><option>Mi sono fermato alla configurazione o alla prova</option><option>Ho preparato i tre giorni</option><option>Ho anche modificato il secondo giorno</option><option>Ho ricontrollato giorno e orario della prossima sveglia</option></select>
+<label for="help">Se hai provato l’app, come hai completato il percorso?</label><select id="help"><option value="">Risposta facoltativa</option><option>In autonomia</option><option>Con aiuto</option><option>Mi sono fermato</option><option>Preferisco non rispondere</option></select>
+<label for="words">Cosa ti è rimasto poco chiaro, nelle immagini o nell’app?</label><textarea id="words" maxlength="400" placeholder="Anche una sola frase, facoltativa"></textarea>
+<label for="next">Se hai provato l’app, al prossimo cambio turno cosa useresti e perché?</label><textarea id="next" maxlength="350" placeholder="Facoltativo"></textarea>
 <label class="consent"><input type="checkbox" id="follow"> Daniele può rispondermi una volta via email tra qualche giorno per sapere se ho riaperto Auridora.</label>
 <button type="submit">Prepara il mio feedback</button>
 <div id="delivery" hidden><p>Controlla il testo qui sotto. Poi apri la tua app di posta e premi Invia quando sei pronto.</p><p id="reply"></p><a id="mail" class="primary" href="mailto:auridora.app@outlook.com">Apri la bozza email</a> <button type="button" class="secondary" id="copy">Copia il testo</button><span id="status" role="status"></span></div>
-<noscript><p>Per partecipare puoi scrivere direttamente a <a href="mailto:auridora.app@outlook.com?subject=Auridora%20-%20test%20turni%20online">auridora.app@outlook.com</a> indicando il punto raggiunto e cosa ti ha creato un dubbio.</p></noscript></form>
+</form>
+<p class="fallback">Con JavaScript disattivato puoi aprire la prova facoltativa su iPhone qui sopra e scrivere direttamente a <a href="mailto:auridora.app@outlook.com?subject=Auridora%20-%20test%20turni%20online">auridora.app@outlook.com</a>.</p>
 <p class="sub">Se la bozza non si apre, copia il testo e invialo a <a href="mailto:auridora.app@outlook.com">auridora.app@outlook.com</a>. La partecipazione è volontaria. Puoi uscire in qualsiasi momento.</p></section>
 <footer class="sub"><a href="../privacy.html">Privacy di Auridora</a> · <a href="../support.html">Assistenza</a></footer>
-</main><script>
-const byId=id=>document.getElementById(id);
-const form=byId('survey');
-form.addEventListener('input',()=>{byId('delivery').hidden=true;byId('status').textContent='';});
-form.addEventListener('submit',event=>{
-  event.preventDefault();
-  const report=['Auridora · Test online della versione App Store',
-    'Punto raggiunto: '+byId('stage').value,'Autonomia: '+byId('help').value,
-    'Aspettativa o dubbio: '+(byId('words').value.trim()||'—'),
-    'Prossimo cambio turno: '+(byId('next').value.trim()||'—'),
-    'Disponibile a una domanda di seguito via email: '+(byId('follow').checked?'sì':'no')].join('\n');
-  byId('reply').textContent=report;
-  byId('mail').href='mailto:auridora.app@outlook.com?subject='+encodeURIComponent('Auridora – test turni online')+'&body='+encodeURIComponent(report);
-  byId('delivery').hidden=false;byId('mail').focus();
-});
-byId('copy').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(byId('reply').textContent);byId('status').textContent=' Testo copiato.';}
-  catch{byId('status').textContent=' Seleziona e copia il testo del riepilogo.';}
-});
-</script></body></html>
+</main></body></html>
